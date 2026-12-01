@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKINOVA — Gaming Marketplace</title>
+<meta name="theme-color" content="#090b14">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+:root{--bg:#090b14;--panel:#121625;--panel2:#191f31;--line:#2a3249;--text:#f5f7ff;--muted:#a6aec4;--purple:#9274ff;--cyan:#57d9e8;--gold:#f6c96b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25204b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,'Noto Sans Myanmar',sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b14eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+nav{max-width:1150px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,var(--purple),#6554df);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1150px;margin:auto;padding:24px 18px 60px}
+.hero{padding:34px 25px;border:1px solid #4b4380;border-radius:22px;background:linear-gradient(120deg,#211b46,#111a2b 70%);display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 12px}.gradient{background:linear-gradient(90deg,#bcaaff,var(--cyan));background-clip:text;color:transparent}
+p{color:var(--muted);line-height:1.7}.hero-art{font-size:74px;text-align:center;filter:drop-shadow(0 0 25px #8c72ff88)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 14px}h2{font-size:21px;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card,.panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:16px}
+.art{height:120px;border-radius:12px;background:linear-gradient(135deg,#34265e,#182c42);display:grid;place-items:center;font-size:48px;margin-bottom:12px}
+.tag{display:inline-block;border:1px solid #6658a4;color:#c9bcff;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700}
+.card h3{margin:10px 0 5px;font-size:16px}.price{color:var(--gold);font-weight:800;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+.panel{margin-top:20px}.hidden{display:none!important}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1020;color:var(--text);font:inherit;margin:6px 0 12px}
+label{font-size:13px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{padding:12px;border:1px solid #65562d;background:#2a2414;border-radius:12px;color:#f6d995;font-size:13px;line-height:1.6}
+.small{font-size:12px;color:var(--muted)}.status{font-size:12px;color:var(--cyan)}.order{border-top:1px solid var(--line);padding:12px 0}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid,.form-grid{grid-template-columns:1fr}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">SKIN<span>OVA</span></div><div class="row"><span id="userLabel" class="small">Guest</span><button id="authBtn" class="secondary">Login</button></div></nav></header>
+<main>
+<section class="hero"><div><span class="tag">GAMING MARKETPLACE</span><h1>Discover your next <span class="gradient">legend.</span></h1><p>Rare-skin guides, event updates and trusted gaming services in one place.</p><div class="row"><button onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Explore Catalog</button><button class="secondary" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">Services</button></div></div><div class="hero-art">✦</div></section>
+<div class="notice" style="margin-top:16px">အသိပေးချက် — SKINOVA သည် သီးခြား fan-made platform ဖြစ်ပြီး MOONTON သို့မဟုတ် Mobile Legends: Bang Bang နှင့် မသက်ဆိုင်ပါ။ ဂိမ်းအကောင့် Password/OTP မတောင်းပါ။ တရားဝင်ခွင့်ပြုထားသော ဝန်ဆောင်မှုများကိုသာ အသုံးပြုပါ။</div>
+<section id="catalog"><div class="section-head"><h2>Skin & Collection Guide</h2><div class="filters"><button class="secondary" onclick="loadProducts('all')">All</button><button class="secondary" onclick="loadProducts('skin')">Skin Guide</button><button class="secondary" onclick="loadProducts('event')">Events</button></div></div><div id="products" class="grid"><div class="panel">Catalog ကို ဖွင့်နေသည်...</div></div></section>
+<section id="services"><div class="section-head"><h2>Gaming Services</h2></div><div class="grid"><div class="card"><div class="art">💎</div><h3>Diamond Top-up</h3><p>တရားဝင်အတည်ပြုထားသော top-up လမ်းကြောင်းမှသာ ဝယ်ယူရန်။</p><span class="tag">Coming soon</span></div><div class="card"><div class="art">🏆</div><h3>Rare Skin Updates</h3><p>ပြန်လာမည့် event နှင့် limited collection သတင်းများ။</p><span class="tag">Guide</span></div><div class="card"><div class="art">🛡️</div><h3>Safe Trading Guide</h3><p>Account/OTP မျှဝေခြင်းနှင့် ခွင့်မပြုထားသော transfer များကို ရှောင်ပါ။</p><span class="tag">Safety</span></div></div></section>
+<section id="accountPanel" class="panel hidden"><div class="section-head"><h2>Account</h2><button class="secondary" onclick="signOut()">Logout</button></div><p id="accountInfo"></p><div id="orders"></div></section>
+<section id="adminPanel" class="panel hidden"><div class="section-head"><h2>Admin Dashboard</h2><span class="tag">ADMIN</span></div><h3>Add catalog item</h3><form id="productForm"><div class="form-grid"><div><label>Title</label><input name="title" required maxlength="80"></div><div><label>Category</label><select name="category"><option value="skin">Skin Guide</option><option value="event">Event</option><option value="service">Service</option></select></div></div><label>Description</label><textarea name="description" rows="2"></textarea><label>Image URL (optional)</label><input name="image_url" type="url" placeholder="https://..."><label>Price label (optional; do not imply unavailable skin is transferable)</label><input name="price_label" placeholder="Guide / Coming soon"><button type="submit">Publish item</button></form><div class="section-head"><h3>Recent orders</h3><button class="secondary" onclick="loadAdminOrders()">Refresh</button></div><div id="adminOrders"></div></section>
+<footer>SKINOVA © 2026 · Independent community platform · Not affiliated with MOONTON</footer>
+</main>
+<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(430px,100%)"><div class="section-head"><h2 id="authTitle">Login</h2><button class="secondary" onclick="closeAuth()">✕</button></div><form id="authForm"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" minlength="8" required><button id="authSubmit" type="submit">Login</button></form><p class="small" id="authSwitch">အကောင့်မရှိသေးဘူးလား? <a href="#" onclick="toggleAuth(event)">Sign up</a></p><p id="authMessage" class="small"></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_PUBLIC_KEY";
+const configured = !SUPABASE_URL.startsWith("PASTE_") && !SUPABASE_ANON_KEY.startsWith("PASTE_");
+const sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let currentUser=null, isAdmin=false, authMode="login", currentFilter="all";
+const el=id=>document.getElementById(id);
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function msg(t){alert(t)}
+async function loadProducts(filter="all"){
+ currentFilter=filter;
+ if(!sb){el("products").innerHTML='<div class="panel">Supabase ချိတ်ဆက်ရန် README အဆင့်များကို လုပ်ပါ။</div>';return;}
+ let q=sb.from("catalog_items").select("*").eq("published",true).order("created_at",{ascending:false});
+ if(filter==="skin"||filter==="event")q=q.eq("category",filter);
+ const {data,error}=await q;
+ if(error){el("products").textContent="Catalog မရနိုင်သေးပါ။";return;}
+ if(!data.length){el("products").innerHTML='<div class="panel">ပစ္စည်းမရှိသေးပါ။ Admin ကနေ ထည့်နိုင်ပါတယ်။</div>';return;}
+ el("products").innerHTML=data.map(p=>`<article class="card"><div class="art">${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:"✦"}</div><span class="tag">${esc(p.category.toUpperCase())}</span><h3>${esc(p.title)}</h3><p>${esc(p.description||"")}</p><div class="price">${esc(p.price_label||"Guide")}</div><button class="secondary" onclick="placeOrder('${p.id}')">Enquire / Order</button></article>`).join("");
+}
+async function placeOrder(id){
+ if(!currentUser){openAuth();return;}
+ const note=prompt("မေးမြန်းလိုသည့်အချက် (Skin လွှဲပြောင်းခွင့်ရှိကြောင်း အတည်မပြုဘဲ order မတင်ပါနှင့်)","အသေးစိတ်သိလိုပါသည်");if(note===null)return;
+ const {error}=await sb.from("orders").insert({user_id:currentUser.id,item_id:id,note,status:"pending"});
+ if(error){msg("Order မတင်နိုင်ပါ: "+error.message);return;}msg("မေးမြန်းမှု လက်ခံရရှိပါပြီ။");loadAccount();
+}
+function openAuth(){if(!sb){msg("README ထဲက Supabase URL နဲ့ anon key ကို ထည့်ပါ။");return;}el("authModal").classList.remove("hidden");}
+function closeAuth(){el("authModal").classList.add("hidden");}
+function toggleAuth(e){e.preventDefault();authMode=authMode==="login"?"signup":"login";el("authTitle").textContent=authMode==="login"?"Login":"Create account";el("authSubmit").textContent=authMode==="login"?"Login":"Sign up";el("authSwitch").innerHTML=authMode==="login"?'အကောင့်မရှိသေးဘူးလား? <a href="#" onclick="toggleAuth(event)">Sign up</a>':'အကောင့်ရှိပြီးသားလား? <a href="#" onclick="toggleAuth(event)">Login</a>';}
+el("authBtn").onclick=()=>currentUser?el("accountPanel").scrollIntoView({behavior:"smooth"}):openAuth();
+el("authForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),email=f.get("email"),password=f.get("password");let r=authMode==="login"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});if(r.error){el("authMessage").textContent=r.error.message;return;}el("authMessage").textContent=authMode==="signup"?"Email အတည်ပြုပြီးမှ Login ဝင်ပါ။":"Login အောင်မြင်ပါပြီ။";if(authMode==="login")closeAuth();};
+async function signOut(){await sb.auth.signOut();msg("Logged out");}
+async function refreshSession(){
+ if(!sb){el("products").innerHTML='<div class="panel">စတင်ရန် README ကိုဖတ်ပြီး Supabase ချိတ်ဆက်ပါ။</div>';return;}
+ const {data}=await sb.auth.getSession();currentUser=data.session?.user||null;
+ if(currentUser){const {data:p}=await sb.from("profiles").select("role").eq("id",currentUser.id).single();isAdmin=p?.role==="admin";}
+ el("userLabel").textContent=currentUser?currentUser.email:"Guest";el("authBtn").textContent=currentUser?"My Account":"Login";
+ el("accountPanel").classList.toggle("hidden",!currentUser);el("adminPanel").classList.toggle("hidden",!isAdmin);
+ if(currentUser)loadAccount();if(isAdmin)loadAdminOrders();
+}
+async function loadAccount(){
+ if(!currentUser)return;el("accountInfo").textContent="Signed in as "+currentUser.email;
+ const {data,error}=await sb.from("orders").select("id,status,note,created_at,catalog_items(title)").order("created_at",{ascending:false});
+ if(error){el("orders").textContent="Order များကို မရနိုင်ပါ။";return;}
+ el("orders").innerHTML="<h3>My enquiries</h3>"+(data||[]).map(o=>`<div class="order"><b>${esc(o.catalog_items?.title||"Item")}</b> · <span class="status">${esc(o.status)}</span><p>${esc(o.note||"")}</p><span class="small">${new Date(o.created_at).toLocaleString()}</span></div>`).join("");
+}
+el("productForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const f=new FormData(e.target);const {error}=await sb.from("catalog_items").insert({title:f.get("title"),category:f.get("category"),description:f.get("description"),image_url:f.get("image_url")||null,price_label:f.get("price_label")||"Guide",created_by:currentUser.id});if(error){msg(error.message);return;}e.target.reset();msg("Catalog item published");loadProducts(currentFilter);};
+async function loadAdminOrders(){
+ if(!isAdmin)return;const {data,error}=await sb.from("orders").select("id,status,note,created_at,profiles(email),catalog_items(title)").order("created_at",{ascending:false}).limit(50);
+ if(error){el("adminOrders").textContent=error.message;return;}
+ el("adminOrders").innerHTML=(data||[]).map(o=>`<div class="order"><b>${esc(o.catalog_items?.title||"Item")}</b> — ${esc(o.profiles?.email||"user")}<p>${esc(o.note||"")}</p><div class="row"><span class="status">${esc(o.status)}</span><select id="st-${o.id}" style="max-width:150px"><option>pending</option><option>contacted</option><option>completed</option><option>cancelled</option></select><button class="secondary" onclick="updateOrder('${o.id}')">Save</button></div></div>`).join("");
+}
+async function updateOrder(id){const status=el("st-"+id).value;const {error}=await sb.from("orders").update({status}).eq("id",id);if(error)msg(error.message);else{msg("Updated");loadAdminOrders();}}
+if(sb)sb.auth.onAuthStateChange(()=>setTimeout(refreshSession,0));
+refreshSession();loadProducts();
+</script>
+</body></html>
