@@ -49,8 +49,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(430px,100%)"><div class="section-head"><h2 id="authTitle">Login</h2><button class="secondary" onclick="closeAuth()">✕</button></div><form id="authForm"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" minlength="8" required><button id="authSubmit" type="submit">Login</button></form><p class="small" id="authSwitch">အကောင့်မရှိသေးဘူးလား? <a href="#" onclick="toggleAuth(event)">Sign up</a></p><p id="authMessage" class="small"></p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_PUBLIC_KEY";
+const SUPABASE_URL = "https://igvdpktyjkbntpkuhbyj.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlndmRwa3R5amtibnRwa3VoYnlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNzc2NDQsImV4cCI6MjExMTY1MzY0NH0.hiT44Nk-73Y2LlfvlBXpfKmKmKk7n4n9rpUU_VA1a-k";
 const configured = !SUPABASE_URL.startsWith("PASTE_") && !SUPABASE_ANON_KEY.startsWith("PASTE_");
 const sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 let currentUser=null, isAdmin=false, authMode="login", currentFilter="all";
